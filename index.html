@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أحمد حسن | مطور واجهات أمامية</title>
+
+    <meta name="description"
+      content="مطور واجهات أمامية متخصص في React و Next.js و TypeScript. أبني تجارب رقمية استثنائية مع التركيز على الأداء وتجربة المستخدم." />
+    <meta name="keywords" content="مطور ويب, React, Next.js, TypeScript, تصميم واجهات, مطور أمامي" />
+    <meta name="author" content="أحمد حسن" />
+    <meta name="theme-color" content="#6366f1" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Cairo:wght@200..1000&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
+      rel="stylesheet" />
+
+    <link rel="icon" type="image/png" href="./assets/imgs/favicon.png" />
+
+    <!-- Tailwind CSS v4 + Custom Theme Variables -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+      @theme {
+        --font-alexandria: "Alexandria", sans-serif;
+        --font-tajawal: "Tajawal", sans-serif;
+        --font-cairo: "Cairo", sans-serif;
+        --color-primary: var(--color-primary, #6366f1);
+        --color-secondary: var(--color-secondary, #8b5cf6);
+        --color-accent: var(--color-accent, #a855f7);
+      }
+    </style>
+
+    <link rel="stylesheet" crossorigin href="./assets/css/style.css" />
+  </head>
+
+  <body
+    class="font-tajawal bg-gradient-to-br from-slate-100 via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-white transition-colors duration-300">
+    <a href="#main-content"
+      class="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:right-4 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
+      تخطي إلى المحتوى الرئيسي
+    </a>
+
+    <!-- NAVBAR -->
+    <nav id="header" role="navigation" aria-label="التنقل الرئيسي"
+      class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none">
+      <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+        <a href="#hero-section" class="flex items-center gap-3">
+          <div
+            class="w-11 h-11 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-md shadow-primary/20"
+            aria-hidden="true">
+            <i class="fa-solid fa-code text-white text-lg"></i>
+          </div>
+          <span class="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            أحمد حسن
+          </span>
+        </a>
+
+        <button id="mobile-menu-btn"
+          class="mobile-menu-btn w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 items-center justify-center border border-slate-200 dark:border-slate-700"
+          aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav-menu" type="button">
+          <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
+        </button>
+
+        <div id="nav-menu" class="nav-links flex gap-8 items-center" role="menubar">
+          <a class="active text-slate-600 dark:text-slate-300 hover:text-primary transition-colors duration-300 text-lg"
+            href="#hero-section" role="menuitem">الرئيسية</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors duration-300 text-lg"
+            href="#about" role="menuitem">عني</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors duration-300 text-lg"
+            href="#portfolio" role="menuitem">الأعمال</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors duration-300 text-lg"
+            href="#experience" role="menuitem">الخبرة</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors duration-300 text-lg"
+            href="#testimonials" role="menuitem">التوصيات</a>
+          <a class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors duration-300 text-lg"
+            href="#contact" role="menuitem">تواصل</a>
+          <button id="theme-toggle-button"
+            class="relative w-16 h-8 bg-slate-200 dark:bg-slate-700 rounded-full transition-all duration-300 hover:ring-2 hover:ring-primary/50 focus:outline-none"
+            aria-label="تبديل الوضع الداكن" aria-pressed="false" type="button">
+            <span
+              class="theme-toggle-circle absolute top-1 left-1 w-6 h-6 bg-white dark:bg-slate-800 rounded-full shadow-md flex items-center justify-center transition-transform duration-300 dark:translate-x-8">
+              <i class="fa-solid fa-sun text-amber-500 text-sm transition-all duration-300 dark:opacity-0 dark:rotate-90 dark:scale-0"
+                aria-hidden="true"></i>
+              <i class="fa-solid fa-moon text-indigo-400 text-sm absolute transition-all duration-300 opacity-0 -rotate-90 scale-0 dark:opacity-100 dark:rotate-0 dark:scale-100"
+                aria-hidden="true"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <!-- 1. HERO SECTION -->
+      <section id="hero-section" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16"
+        aria-labelledby="hero-title">
+        <div class="absolute inset-0 z-0">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-slate-50 via-slate-100 to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+          </div>
+          <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style="
+              background-image: radial-gradient(
+                circle,
+                currentColor 1px,
+                transparent 1px
+              );
+              background-size: 40px 40px;
+            "></div>
+        </div>
+
+        <div class="container mx-auto pt-20 lg:pt-0 px-4 md:px-8 z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1 text-center lg:text-right">
+              <div
+                class="inline-flex items-center gap-3 bg-gradient-to-l from-emerald-500/10 to-emerald-500/5 dark:from-emerald-500/20 dark:to-emerald-500/10 backdrop-blur-sm border border-emerald-500/30 rounded-full px-5 py-2.5 mb-8">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">متاح للشغل الحر</span>
+              </div>
+
+              <div class="mb-6">
+                <p class="text-xl md:text-2xl text-slate-500 dark:text-slate-400 mb-3 font-medium">
+                  مرحباً، أنا 👋
+                </p>
+                <h1 id="hero-title" class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight">
+                  <span
+                    class="bg-gradient-to-l pb-4 inline-block from-primary via-secondary to-accent bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+                    أحمد حسن
+                  </span>
+                </h1>
+              </div>
+
+              <div
+                class="inline-flex items-center gap-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-5 py-2.5 rounded-full mb-8 shadow-sm">
+                <span class="font-bold text-slate-800 dark:text-white">Frontend Developer</span>
+                <div
+                  class="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center">
+                  <i class="fa-solid fa-code text-white text-xs"></i>
+                </div>
+              </div>
+
+              <p
+                class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-xl mx-auto lg:mx-0 lg:mr-0 leading-relaxed">
+                بحول أفكارك لـ
+                <span class="text-primary font-semibold">تجارب رقمية مميزة</span>. متخصص في بناء مواقع وتطبيقات ويب
+                حديثة بأحدث التقنيات.
+              </p>
+
+              <div class="flex flex-wrap justify-center lg:justify-start gap-4 mb-10">
+                <a href="#portfolio"
+                  class="group relative inline-flex items-center gap-3 bg-gradient-to-l from-primary to-secondary px-8 py-4 rounded-2xl text-lg font-bold text-white overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-primary/25">
+                  <span class="relative z-10">استكشف أعمالي</span>
+                  <i
+                    class="fa-solid fa-arrow-left relative z-10 transition-transform duration-300 group-hover:-translate-x-2"></i>
+                </a>
+                <a href="#contact"
+                  class="group inline-flex items-center gap-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all duration-300 hover:border-primary hover:text-primary hover:-translate-y-1 hover:shadow-lg">
+                  <span>تواصل معي</span>
+                  <i
+                    class="fa-solid fa-paper-plane transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"></i>
+                </a>
+              </div>
+
+              <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+                <div
+                  class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-[#61DAFB] transition-all">
+                  <i class="fa-brands fa-react text-xl text-[#61DAFB]"></i>
+                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">React</span>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-[#3178C6] transition-all">
+                  <span class="px-1.5 py-0.5 text-xs font-bold bg-[#3178C6] text-white rounded">TS</span>
+                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">TypeScript</span>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-[#38BDF8] transition-all">
+                  <i class="fa-solid fa-wind text-[#38BDF8]"></i>
+                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Tailwind</span>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:border-slate-900 dark:hover:border-white transition-all">
+                  <span
+                    class="w-5 h-5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold flex items-center justify-center">N</span>
+                  <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Next.js</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Avatar with Floating Tech Badges -->
+            <div class="order-1 lg:order-2 relative flex justify-center lg:justify-end">
+              <div class="relative flex items-center justify-center">
+                <div
+                  class="w-[340px] h-[340px] md:w-[440px] md:h-[440px] rounded-full border-2 border-dashed border-primary/25 animate-spin"
+                  style="animation-duration: 30s"></div>
+                <div
+                  class="absolute w-[290px] h-[290px] md:w-[380px] md:h-[380px] rounded-full border border-secondary/20 animate-spin"
+                  style="animation-duration: 20s; animation-direction: reverse"></div>
+
+                <div class="absolute z-10">
+                  <div
+                    class="absolute -inset-3 bg-gradient-to-br from-primary via-secondary to-accent rounded-full opacity-60 blur-md animate-pulse">
+                  </div>
+                  <div class="absolute -inset-1.5 bg-gradient-to-br from-primary via-secondary to-accent rounded-full">
+                  </div>
+
+                  <div
+                    class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800 border-4 border-white dark:border-slate-900">
+                    <img class="w-full h-full object-cover" fetchpriority="high" decoding="async"
+                      src="./assets/imgs/hero-section-img-Dsy3Av-w.webp" alt="أحمد حسن - مطور واجهات أمامية" />
+                  </div>
+
+                  <!-- Floating Icons matching screenshots -->
+                  <div
+                    class="absolute -top-4 -right-4 w-12 h-12 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 flex items-center justify-center">
+                    <i class="fa-brands fa-react text-2xl text-[#61DAFB]"></i>
+                  </div>
+                  <div
+                    class="absolute top-1/4 -left-6 w-12 h-12 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 flex items-center justify-center">
+                    <i class="fa-brands fa-vuejs text-2xl text-[#42B883]"></i>
+                  </div>
+                  <div
+                    class="absolute bottom-1/4 -left-7 w-13 h-13 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 flex items-center justify-center">
+                    <i class="fa-solid fa-code text-xl text-primary"></i>
+                  </div>
+                  <div
+                    class="absolute -bottom-3 -right-3 w-12 h-12 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 flex items-center justify-center">
+                    <i class="fa-brands fa-figma text-2xl text-[#F24E1E]"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#about"
+            class="mt-10 md:mt-0 md:absolute md:bottom-6 md:left-1/2 md:-translate-x-1/2 flex flex-col items-center gap-2 animate-bounce hover:text-primary transition-colors"
+            aria-label="انتقل إلى قسم عني">
+            <span class="text-sm text-slate-500 dark:text-slate-400">اكتشف المزيد</span>
+            <div class="w-6 h-10 rounded-full border-2 border-slate-400 dark:border-slate-600 flex justify-center pt-2">
+              <div class="w-1.5 h-3 bg-primary rounded-full animate-pulse"></div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT SECTION -->
+      <section id="about" class="py-24 px-4 md:px-8 relative overflow-hidden" aria-labelledby="about-title">
+        <div class="container mx-auto max-w-7xl">
+          <div class="text-center mb-16">
+            <span class="text-primary text-lg font-medium mb-2 block">من أنا</span>
+            <h2 id="about-title" class="text-4xl md:text-5xl font-black mb-4">
+              عن
+              <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">أحمد حسن</span>
+            </h2>
+            <div class="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <!-- Right Column: Bio & Services Card -->
+            <div class="space-y-6">
+              <h3 class="text-3xl font-black leading-snug">
+                بحب أحول الأفكار
+                <span class="text-primary">لواقع رقمي</span>
+              </h3>
+              <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                مطور واجهات أمامية بخبرة +8 سنوات في بناء تطبيقات ويب حديثة وتصميم تجارب مستخدم استثنائية.
+              </p>
+              <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                بشتغل بأحدث التقنيات زي React و Next.js و TypeScript عشان أقدم حلول عالية الجودة وتعدي التوقعات.
+              </p>
+
+              <!-- Badges -->
+              <div class="flex flex-wrap gap-3 pt-2">
+                <span
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold">
+                  <i class="fa-solid fa-graduation-cap text-primary"></i>
+                  حاسبات ومعلومات
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold">
+                  <i class="fa-solid fa-briefcase text-primary"></i>
+                  +50 مشروع
+                </span>
+                <span
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold">
+                  <i class="fa-solid fa-users text-primary"></i>
+                  +35 عميل سعيد
+                </span>
+              </div>
+
+              <!-- What I Offer Card -->
+              <div
+                class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+                  <i class="fa-solid fa-rocket text-primary"></i>
+                  ما أقدمه
+                </h4>
+                <ul class="space-y-3 text-slate-600 dark:text-slate-300">
+                  <li class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    تطوير تطبيقات ويب متكاملة بـ React &amp; Next.js
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    تصميم واجهات مستخدم حديثة وجذابة
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-accent"></span>
+                    تحسين الأداء وسرعة التحميل
+                  </li>
+                  <li class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    تطوير مواقع متوافقة مع جميع الأجهزة
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Left Column: Code Window + Mini Stats + Socials -->
+            <div class="space-y-6">
+              <div class="bg-[#0f172a] text-slate-200 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden"
+                dir="ltr">
+                <div class="flex items-center justify-between px-5 py-3.5 bg-[#1e293b]/70 border-b border-slate-800">
+                  <span class="text-xs text-slate-400 font-mono">ahmed.js</span>
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  </div>
+                </div>
+                <pre class="p-6 text-sm md:text-base font-mono leading-relaxed overflow-x-auto"><code><span class="text-slate-500">// من أنا باختصار</span>
+
+<span class="text-purple-400">const</span> <span class="text-sky-400">ahmed</span> = {
+  <span class="text-emerald-400">name</span>: <span class="text-amber-300">"أحمد حسن"</span>,
+  <span class="text-emerald-400">title</span>: <span class="text-amber-300">"Frontend Developer"</span>,
+  <span class="text-emerald-400">experience</span>: <span class="text-orange-400">8</span> + <span class="text-amber-300">" years"</span>,
+  <span class="text-emerald-400">location</span>: <span class="text-amber-300">"Cairo, Egypt 🇪🇬"</span>,
+  <span class="text-emerald-400">skills</span>: [
+    <span class="text-amber-300">"React"</span>, <span class="text-amber-300">"Next.js"</span>,
+    <span class="text-amber-300">"TypeScript"</span>, <span class="text-amber-300">"Tailwind"</span>
+  ],
+  <span class="text-emerald-400">passion</span>: <span class="text-amber-300">"Creating pixel-perfect UIs"</span>,
+  <span class="text-emerald-400">available</span>: <span class="text-sky-400">true</span>,
+  <span class="text-emerald-400">hireable</span>: <span class="text-sky-400">true</span>
+};
+
+<span class="text-purple-400">export default</span> <span class="text-sky-400">ahmed</span>;</code></pre>
+              </div>
+
+              <!-- 3 Mini Counters -->
+              <div class="grid grid-cols-3 gap-4 text-center">
+                <div
+                  class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm">
+                  <div class="text-3xl font-black text-primary mb-1">+50</div>
+                  <div class="text-sm text-slate-500 dark:text-slate-400">مشروع</div>
+                </div>
+                <div
+                  class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm">
+                  <div class="text-3xl font-black text-secondary mb-1">+8</div>
+                  <div class="text-sm text-slate-500 dark:text-slate-400">سنوات</div>
+                </div>
+                <div
+                  class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm">
+                  <div class="text-3xl font-black text-accent mb-1">+35</div>
+                  <div class="text-sm text-slate-500 dark:text-slate-400">عميل</div>
+                </div>
+              </div>
+
+              <!-- Social Links Row -->
+              <div class="flex justify-end gap-3">
+                <a href="#" aria-label="GitHub"
+                  class="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary transition-all">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn"
+                  class="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary transition-all">
+                  <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </a>
+                <a href="#" aria-label="Twitter"
+                  class="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary transition-all">
+                  <i class="fa-brands fa-twitter text-lg"></i>
+                </a>
+                <a href="#" aria-label="Dribbble"
+                  class="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-primary hover:text-primary transition-all">
+                  <i class="fa-brands fa-dribbble text-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS SECTION -->
+      <section id="skills-section" class="py-24 px-4 md:px-8 bg-white/60 dark:bg-slate-900/40"
+        aria-labelledby="skills-title">
+        <div class="container mx-auto max-w-7xl">
+          <div class="text-center mb-16">
+            <span class="text-primary text-lg font-medium mb-2 block">ما أتقنه</span>
+            <h2 id="skills-title" class="text-4xl md:text-5xl font-black mb-4">
+              المهارات و
+              <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">التقنيات</span>
+            </h2>
+            <div class="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+          </div>
+
+          <!-- Top 6 Detailed Skill Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold">React.js</h3>
+                <i class="fa-brands fa-react text-3xl text-primary"></i>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-l from-primary to-secondary rounded-full" style="width: 95%"></div>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">خبرة متقدمة في بناء تطبيقات React معقدة</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold">Next.js</h3>
+                <span class="text-2xl font-black text-primary">N</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-l from-primary to-secondary rounded-full" style="width: 90%"></div>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">تطوير تطبيقات SSR و SSG متقدمة</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold">TypeScript</h3>
+                <i class="fa-solid fa-code text-2xl text-primary"></i>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-l from-primary to-secondary rounded-full" style="width: 88%"></div>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">كتابة كود آمن ومنظم بشكل احترافي</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold">Tailwind CSS</h3>
+                <i class="fa-solid fa-wind text-2xl text-primary"></i>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-l from-primary to-secondary rounded-full" style="width: 96%"></div>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">تصميم واجهات حديثة بسرعة عالية</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold">Node.js</h3>
+                <i class="fa-brands fa-node-js text-3xl text-primary"></i>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-l from-primary to-secondary rounded-full" style="width: 82%"></div>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">بناء APIs وخدمات الخلفية</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:border-primary transition-all">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold">Figma</h3>
+                <i class="fa-brands fa-figma text-2xl text-primary"></i>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-gradient-to-l from-primary to-secondary rounded-full" style="width: 92%"></div>
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">تصميم واجهات احترافية ونماذج تفاعلية</p>
+            </div>
+          </div>
+
+          <!-- Bottom 4 Tech Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 text-center shadow-sm hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-html5 text-4xl text-orange-500 mb-3"></i>
+              <div class="font-bold text-slate-700 dark:text-slate-200">HTML5</div>
+            </div>
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 text-center shadow-sm hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-css3-alt text-4xl text-blue-500 mb-3"></i>
+              <div class="font-bold text-slate-700 dark:text-slate-200">CSS3</div>
+            </div>
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 text-center shadow-sm hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-js text-4xl text-amber-400 mb-3"></i>
+              <div class="font-bold text-slate-700 dark:text-slate-200">JavaScript</div>
+            </div>
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 text-center shadow-sm hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-git-alt text-4xl text-rose-500 mb-3"></i>
+              <div class="font-bold text-slate-700 dark:text-slate-200">Git</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PORTFOLIO SECTION -->
+      <section id="portfolio" class="py-24 px-4 md:px-8" aria-labelledby="portfolio-title">
+        <div class="container mx-auto max-w-7xl">
+          <div class="text-center mb-12">
+            <span class="text-primary text-lg font-medium mb-2 block">أعمالي</span>
+            <h2 id="portfolio-title" class="text-4xl md:text-5xl font-black mb-4">
+              معرض
+              <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">المشاريع</span>
+            </h2>
+            <div class="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button type="button" data-filter="all" aria-pressed="true"
+              class="portfolio-filter active bg-linear-to-r from-primary to-secondary text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-md">
+              الكل
+            </button>
+            <button type="button" data-filter="web" aria-pressed="false"
+              class="portfolio-filter bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-6 py-2.5 rounded-xl font-bold transition-all">
+              مواقع الويب
+            </button>
+            <button type="button" data-filter="app" aria-pressed="false"
+              class="portfolio-filter bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-6 py-2.5 rounded-xl font-bold transition-all">
+              التطبيقات
+            </button>
+            <button type="button" data-filter="design" aria-pressed="false"
+              class="portfolio-filter bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-6 py-2.5 rounded-xl font-bold transition-all">
+              التصميم
+            </button>
+            <button type="button" data-filter="ecommerce" aria-pressed="false"
+              class="portfolio-filter bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-6 py-2.5 rounded-xl font-bold transition-all">
+              التجارة الإلكترونية
+            </button>
+          </div>
+
+          <!-- Projects Grid (9 Items matching screenshots) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <article data-category="ecommerce"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div
+                class="h-56 bg-gradient-to-br from-primary to-secondary p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-1-BqicZ04C.webp" alt="متجر إلكتروني متكامل"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary">موقع ويب</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">متجر إلكتروني متكامل</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">منصة تجارة إلكترونية حديثة مع نظام دفع آمن
+                  وإدارة المنتجات</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">React</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Node.js</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">MongoDB</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-category="app"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-slate-100 dark:bg-slate-900 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-2-D0_acfF_.webp" alt="تطبيق إدارة المهام"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-secondary/10 text-secondary">تطبيق</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">تطبيق إدارة المهام</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">تطبيق ويب تفاعلي لإدارة المهام مع ميزات
+                  التعاون الجماعي</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Vue.js</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Firebase</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Tailwind</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-category="design"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-pink-100 dark:bg-slate-900 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-3-uJsBXCgl.webp" alt="موقع شخصي إبداعي"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-accent/10 text-accent">تصميم</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="Figma"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-figma text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">موقع شخصي إبداعي</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">تصميم موقع شخصي بأسلوب عصري وألوان جريئة</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Figma</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">UI/UX</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Prototype</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article data-category="web"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-sky-100 dark:bg-slate-900 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-4-Czusdp5K.webp" alt="موقع شركة استشارية"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary">موقع ويب</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">موقع شركة استشارية</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">موقع احترافي لشركة استشارات مع نظام حجز
+                  المواعيد</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Next.js</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">TypeScript</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Prisma</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 5 -->
+            <article data-category="app"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-indigo-950 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-5-ChqqtI-W.webp" alt="لوحة تحليلات اجتماعية"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-secondary/10 text-secondary">تطبيق</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">لوحة تحليلات اجتماعية</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">منصة تحليل وإدارة حسابات التواصل الاجتماعي
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">React</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Chart.js</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">API</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 6 -->
+            <article data-category="ecommerce"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-stone-900 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-6-C9bxzsei.webp" alt="متجر أزياء فاخر"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary">متجر</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">متجر أزياء فاخر</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">منصة تسوق راقية للأزياء مع تجربة مستخدم
+                  استثنائية</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Next.js</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Stripe</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Sanity</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 7 -->
+            <article data-category="web"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-neutral-700 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-7-BXDNVwGk.webp" alt="موقع مطعم وتوصيل"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary">موقع ويب</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">موقع مطعم وتوصيل</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">منصة طلب طعام مع نظام توصيل وتتبع الطلبات</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">React</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Express</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">PostgreSQL</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 8 -->
+            <article data-category="app"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-emerald-50 dark:bg-slate-900 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-8-BnHB_F_a.webp" alt="تطبيق لياقة بدنية"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-secondary/10 text-secondary">تطبيق</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="الكود"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">تطبيق لياقة بدنية</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">تطبيق متكامل لتتبع التمارين والتغذية والتقدم
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">React
+                    Native</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Redux</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Firebase</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 9 -->
+            <article data-category="design"
+              class="portfolio-item bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+              <div class="h-56 bg-slate-100 dark:bg-slate-900 p-4 flex items-center justify-center overflow-hidden">
+                <img src="./assets/imgs/portfolio-9-Q6q-wpwU.webp" alt="تصميم تطبيق جوال"
+                  class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-accent/10 text-accent">تصميم</span>
+                  <div class="flex items-center gap-2">
+                    <a href="#" aria-label="معاينة"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    <a href="#" aria-label="Figma"
+                      class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+                      <i class="fa-brands fa-figma text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">تصميم تطبيق جوال</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">تصميم UI/UX كامل لتطبيق جوال متعدد الوظائف
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Figma</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Adobe
+                    XD</span>
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Sketch</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="text-center mt-12">
+            <a href="#contact"
+              class="inline-flex items-center gap-3 bg-gradient-to-l from-primary to-secondary text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-primary/40 hover:-translate-y-1 transition-all">
+              <i class="fa-solid fa-rocket"></i>
+              <span>لنبدأ مشروعك القادم</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EXPERIENCE SECTION -->
+      <section id="experience" class="experience-section py-24 px-4 md:px-8 bg-white/60 dark:bg-slate-900/40"
+        aria-labelledby="experience-title">
+        <div class="container mx-auto max-w-6xl">
+          <div class="text-center mb-16">
+            <span class="text-primary text-lg font-medium mb-2 block">مسيرتي المهنية</span>
+            <h2 id="experience-title" class="text-4xl md:text-5xl font-black mb-4">
+              الخبرة
+              <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">العملية</span>
+            </h2>
+            <div class="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="relative space-y-12 mb-16">
+            <div
+              class="absolute right-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-accent translate-x-1/2 rounded-full">
+            </div>
+
+            <!-- Item 1 (Right Card) -->
+            <div class="relative flex items-center">
+              <div class="w-1/2 pl-8">
+                <div
+                  class="timeline-card-left bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary">2022 - الآن</span>
+                    <i class="fa-solid fa-briefcase text-primary text-xl"></i>
+                  </div>
+                  <h3 class="text-xl font-bold mb-1">مطور واجهات أمامية أول</h3>
+                  <p class="text-primary font-semibold text-sm mb-3">شركة التقنية المتقدمة</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                    قيادة فريق من 5 مطورين في بناء تطبيقات ويب معقدة باستخدام React و Next.js. تحسين أداء التطبيقات
+                    بنسبة 40% وتطوير نظام تصميم شامل.
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">React</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Next.js</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">TypeScript</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Team Lead</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute right-1/2 translate-x-1/2 w-5 h-5 rounded-full bg-primary border-4 border-white dark:border-slate-900 shadow">
+              </div>
+              <div class="w-1/2 pr-8"></div>
+            </div>
+
+            <!-- Item 2 (Left Card) -->
+            <div class="relative flex items-center">
+              <div class="w-1/2 pl-16"></div>
+              <div
+                class="absolute right-1/2 translate-x-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-white dark:border-slate-900 shadow">
+              </div>
+              <div class="w-1/2 pr-8">
+                <div
+                  class="timeline-card-right bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <i class="fa-solid fa-laptop-code text-secondary text-xl"></i>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-secondary/10 text-secondary">2020 -
+                      2022</span>
+                  </div>
+                  <h3 class="text-xl font-bold mb-1">مطور Full Stack</h3>
+                  <p class="text-secondary font-semibold text-sm mb-3">استوديو الإبداع الرقمي</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                    تطوير أكثر من 25 موقع ويب وتطبيق للعملاء. العمل على مشاريع متنوعة من التجارة الإلكترونية إلى المنصات
+                    التعليمية باستخدام MERN Stack.
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">MongoDB</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Express</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">React</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Node.js</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3 (Right Card) -->
+            <div class="relative flex items-center">
+              <div class="w-1/2 pl-8">
+                <div
+                  class="timeline-card-left bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-accent/10 text-accent">2019 - 2020</span>
+                    <i class="fa-solid fa-code text-accent text-xl"></i>
+                  </div>
+                  <h3 class="text-xl font-bold mb-1">مطور واجهات أمامية</h3>
+                  <p class="text-accent font-semibold text-sm mb-3">وكالة التسويق الرقمي</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                    تطوير واجهات مستخدم تفاعلية ومتجاوبة لحملات تسويقية متعددة. التعاون مع فريق التصميم لتحويل النماذج
+                    إلى تطبيقات عملية.
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">HTML/CSS</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">JavaScript</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">jQuery</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Bootstrap</span>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute right-1/2 translate-x-1/2 w-5 h-5 rounded-full bg-accent border-4 border-white dark:border-slate-900 shadow">
+              </div>
+              <div class="w-1/2 pr-8"></div>
+            </div>
+
+            <!-- Item 4 (Left Card) -->
+            <div class="relative flex items-center">
+              <div class="w-1/2 pl-16"></div>
+              <div
+                class="absolute right-1/2 translate-x-1/2 w-5 h-5 rounded-full bg-primary border-4 border-white dark:border-slate-900 shadow">
+              </div>
+              <div class="w-1/2 pr-8">
+                <div
+                  class="timeline-card-right bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm">
+                  <div class="flex items-center justify-between mb-3">
+                    <i class="fa-solid fa-graduation-cap text-primary text-xl"></i>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary">2018 - 2019</span>
+                  </div>
+                  <h3 class="text-xl font-bold mb-1">متدرب تطوير ويب</h3>
+                  <p class="text-primary font-semibold text-sm mb-3">شركة البرمجيات الذكية</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                    برنامج تدريبي مكثف لمدة عام في تطوير الويب. تعلم أساسيات البرمجة وأفضل الممارسات والعمل على مشاريع
+                    حقيقية تحت إشراف مطورين محترفين.
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Git</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">APIs</span>
+                    <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700">Responsive Design</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Highlights Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center shadow-sm">
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
+                <i class="fa-solid fa-award text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">شهادات معتمدة</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">AWS Certified Developer<br />Google UX Design
+                Professional</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center shadow-sm">
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
+                <i class="fa-solid fa-users text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">فرق العمل</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">خبرة في العمل مع فرق متعددة التخصصات والثقافات</p>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center shadow-sm">
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-accent to-primary rounded-2xl flex items-center justify-center text-white mx-auto mb-4">
+                <i class="fa-solid fa-lightbulb text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">الابتكار</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400">دائماً أبحث عن طرق جديدة لحل المشاكل التقنية</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TESTIMONIALS & CTA & STATISTICS -->
+      <section id="testimonials" class="py-24 px-4 md:px-8" aria-labelledby="testimonials-title">
+        <div class="container mx-auto max-w-7xl">
+          <div class="text-center mb-16">
+            <span class="text-primary text-lg font-medium mb-2 block">آراء العملاء</span>
+            <h2 id="testimonials-title" class="text-4xl md:text-5xl font-black mb-4">
+              ماذا يقول
+              <span class="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">العملاء</span>
+            </h2>
+            <div class="w-24 h-1.5 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+          </div>
+
+          <!-- Carousel Wrapper -->
+          <div class="relative max-w-6xl mx-auto mb-16">
+            <div class="overflow-hidden">
+              <div id="testimonials-carousel" class="flex transition-transform duration-500 ease-out">
+                <!-- Card 1 -->
+                <div class="testimonial-card w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <div
+                    class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 h-full shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                      <img src="./assets/imgs/avatar-1-BQH9KX0X.webp" alt="أحمد الرفاعي"
+                        class="w-14 h-14 rounded-full object-cover border-2 border-primary" />
+                      <div>
+                        <h3 class="font-bold text-lg">أحمد الرفاعي</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">جرافيك ديزاينر</p>
+                      </div>
+                    </div>
+                    <div class="flex gap-1 text-amber-400 text-sm mb-3">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      "تجربة ممتازة من الأول للآخر. أحمد سمع طلباتنا كويس وقدم أفكار برة الصندوق. الموقع الجديد عجب
+                      العملاء جداً."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="testimonial-card w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <div
+                    class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 h-full shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                      <img src="./assets/imgs/avatar-2-CyFiVXIH.webp" alt="عمر عادل"
+                        class="w-14 h-14 rounded-full object-cover border-2 border-primary" />
+                      <div>
+                        <h3 class="font-bold text-lg">عمر عادل</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">مؤسس شركة ناشئة</p>
+                      </div>
+                    </div>
+                    <div class="flex gap-1 text-amber-400 text-sm mb-3">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      "أحمد ساعدنا نحول الفكرة لواقع. الـ MVP اللي عمله كان ممتاز عشان نجذب مستثمرين. شطارة تقنية وإبداع
+                      ملوش حل."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="testimonial-card w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <div
+                    class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 h-full shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                      <img src="./assets/imgs/avatar-3-CmoFRkys.webp" alt="كريم ياسر"
+                        class="w-14 h-14 rounded-full object-cover border-2 border-primary" />
+                      <div>
+                        <h3 class="font-bold text-lg">كريم ياسر</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">دكتور صيدلي</p>
+                      </div>
+                    </div>
+                    <div class="flex gap-1 text-amber-400 text-sm mb-3">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      "الشغل مع أحمد كان مريح ومنظم جداً. دايماً بيبعت تحديثات وبيرد بسرعة على أي تعديل. النتيجة
+                      النهائية أحسن من اللي كنا متخيلينه."
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="testimonial-card w-full sm:w-1/2 lg:w-1/3 shrink-0 px-3">
+                  <div
+                    class="bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 h-full shadow-sm">
+                    <div class="flex items-center gap-4 mb-4">
+                      <img src="./assets/imgs/avatar-4-CI2X8fvY.webp" alt="سارة محمود"
+                        class="w-14 h-14 rounded-full object-cover border-2 border-primary" />
+                      <div>
+                        <h3 class="font-bold text-lg">سارة محمود</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">مديرة تسويق</p>
+                      </div>
+                    </div>
+                    <div class="flex gap-1 text-amber-400 text-sm mb-3">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      "السرعة في التسليم والدقة في التفاصيل خلت مشروعنا يطلع بأفضل صورة. أنصح بالتعامل مع أحمد في أي
+                      مشروع رقمي."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <button id="prev-testimonial" type="button" aria-label="السابق"
+              class="hidden md:flex absolute top-1/2 -right-5 -translate-y-1/2 w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button id="next-testimonial" type="button" aria-label="التالي"
+              class="hidden md:flex absolute top-1/2 -left-5 -translate-y-1/2 w-11 h-11 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md items-center justify-center text-slate-600 dark:text-slate-200 hover:bg-primary hover:text-white transition-colors">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- 4 Carousel Dots -->
+            <div class="flex justify-center gap-2 mt-8" role="tablist">
+              <button type="button" data-index="0" aria-selected="true"
+                class="carousel-indicator w-2.5 h-2.5 rounded-full bg-accent scale-125 transition-all"></button>
+              <button type="button" data-index="1" aria-selected="false"
+                class="carousel-indicator w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 transition-all"></button>
+              <button type="button" data-index="2" aria-selected="false"
+                class="carousel-indicator w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 transition-all"></button>
+              <button type="button" data-index="3" aria-selected="false"
+                class="carousel-indicator w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600 transition-all"></button>
+            </div>
+          </div>
+
+          <!-- CTA Banner -->
+          <div
+            class="max-w-4xl mx-auto bg-gradient-to-r from-primary via-secondary to-accent p-[2px] rounded-3xl mb-20">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl py-10 px-6 text-center">
+              <h3 class="text-3xl font-black mb-3">جاهز تبدأ مشروعك؟</h3>
+              <p class="text-slate-500 dark:text-slate-400 mb-8">يلا نشتغل سوا عشان نحول أفكارك لواقع مبهر</p>
+              <div class="flex flex-wrap justify-center gap-4">
+                <a href="#contact"
+                  class="bg-gradient-to-l from-primary to-secondary text-white font-bold px-8 py-3.5 rounded-xl shadow-md hover:opacity-95 transition-all">
+                  تواصل معي الآن
+                </a>
+                <a href="#portfolio"
+                  class="border-2 border-primary text-primary font-bold px-8 py-3.5 rounded-xl hover:bg-primary hover:text-white transition-all">
+                  شاهد المزيد من الأعمال
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Bottom Statistics -->
+          <div id="statistics-section" class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto text-center">
+            <div>
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-white mx-auto mb-3 shadow-md">
+                <i class="fa-solid fa-diagram-project text-xl"></i>
+              </div>
+              <div class="text-3xl font-black text-primary mb-1">+50</div>
+              <div class="text-sm text-slate-500 dark:text-slate-400">مشروع مكتمل</div>
+            </div>
+            <div>
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-2xl flex items-center justify-center text-white mx-auto mb-3 shadow-md">
+                <i class="fa-solid fa-users text-xl"></i>
+              </div>
+              <div class="text-3xl font-black text-secondary mb-1">+35</div>
+              <div class="text-sm text-slate-500 dark:text-slate-400">عميل سعيد</div>
+            </div>
+            <div>
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-white mx-auto mb-3 shadow-md">
+                <i class="fa-solid fa-clock text-xl"></i>
+              </div>
+              <div class="text-3xl font-black text-primary mb-1">+8</div>
+              <div class="text-sm text-slate-500 dark:text-slate-400">سنوات خبرة</div>
+            </div>
+            <div>
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-2xl flex items-center justify-center text-white mx-auto mb-3 shadow-md">
+                <i class="fa-solid fa-trophy text-xl"></i>
+              </div>
+              <div class="text-3xl font-black text-accent mb-1">+12</div>
+              <div class="text-sm text-slate-500 dark:text-slate-400">جائزة وتقدير</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTACT SECTION -->
+      <section id="contact" class="py-24 px-4 md:px-8 bg-white dark:bg-slate-900/50 relative overflow-hidden"
+        aria-labelledby="contact-title">
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary rounded-full filter blur-3xl opacity-10"></div>
+        <div class="container mx-auto max-w-7xl relative z-10">
+          <div class="text-center mb-16">
+            <span class="text-primary text-lg font-medium mb-3 block">تواصل معي</span>
+            <h2 id="contact-title" class="text-5xl font-black mb-4">
+              يلا نبدأ
+              <span class="bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">مشروعك</span>
+            </h2>
+            <div class="w-24 h-1.5 bg-linear-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            <p class="text-xl text-slate-600 dark:text-slate-300 mt-6 max-w-2xl mx-auto">
+              عندك فكرة مشروع؟ تعالى نتكلم ونحولها لواقع
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="space-y-8">
+              <a href="mailto:ahmed@example.com"
+                class="group block bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-primary hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div class="flex items-center gap-5">
+                  <div
+                    class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/30 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                    <i class="fa-solid fa-envelope text-3xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-500 dark:text-slate-400 mb-1">البريد الإلكتروني</h3>
+                    <p class="text-xl font-bold text-slate-800 dark:text-white" dir="ltr">ahmed@example.com</p>
+                    <p class="text-sm text-slate-400 mt-1">جاهز للرد خلال 24 ساعة</p>
+                  </div>
+                </div>
+              </a>
+
+              <a href="tel:+201012345678"
+                class="group block bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-secondary hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div class="flex items-center gap-5">
+                  <div
+                    class="w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-2xl flex items-center justify-center text-white shadow-lg shadow-secondary/30 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                    <i class="fa-solid fa-phone text-3xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-500 dark:text-slate-400 mb-1">رقم الهاتف</h3>
+                    <p class="text-xl font-bold text-slate-800 dark:text-white" dir="ltr">+20 10 1234 5678</p>
+                    <p class="text-sm text-slate-400 mt-1">متاح من 9 صباحاً - 5 مساءً</p>
+                  </div>
+                </div>
+              </a>
+
+              <div
+                class="group block bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-accent hover:shadow-lg transition-all duration-300">
+                <div class="flex items-center gap-5">
+                  <div
+                    class="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-accent/30 group-hover:scale-110 transition-transform duration-300 shrink-0">
+                    <i class="fa-solid fa-location-dot text-3xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-500 dark:text-slate-400 mb-1">الموقع</h3>
+                    <p class="text-xl font-bold text-slate-800 dark:text-white">القاهرة، مصر</p>
+                    <p class="text-sm text-slate-400 mt-1">متاح للعمل عن بعد</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-linear-to-r from-primary via-secondary to-accent p-[2px] rounded-2xl">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-8">
+                  <h3 class="text-2xl font-bold mb-4 text-center text-slate-800 dark:text-white">تابعني على</h3>
+                  <div class="flex justify-center gap-4">
+                    <a href="#"
+                      class="w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group"
+                      aria-label="GitHub">
+                      <i class="fa-brands fa-github text-2xl text-slate-700 dark:text-white group-hover:text-white"></i>
+                    </a>
+                    <a href="#"
+                      class="w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group"
+                      aria-label="LinkedIn">
+                      <i
+                        class="fa-brands fa-linkedin text-2xl text-slate-700 dark:text-white group-hover:text-white"></i>
+                    </a>
+                    <a href="#"
+                      class="w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group"
+                      aria-label="Twitter">
+                      <i
+                        class="fa-brands fa-twitter text-2xl text-slate-700 dark:text-white group-hover:text-white"></i>
+                    </a>
+                    <a href="#"
+                      class="w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group"
+                      aria-label="Dribbble">
+                      <i
+                        class="fa-brands fa-dribbble text-2xl text-slate-700 dark:text-white group-hover:text-white"></i>
+                    </a>
+                    <a href="#"
+                      class="w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:scale-110 group"
+                      aria-label="Behance">
+                      <i
+                        class="fa-brands fa-behance text-2xl text-slate-700 dark:text-white group-hover:text-white"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-200 dark:border-slate-700">
+              <form id="contact-form" class="space-y-6" aria-label="نموذج التواصل">
+                <div>
+                  <label for="full-name" class="block text-lg font-medium mb-2">الاسم الكامل</label>
+                  <input type="text" id="full-name" name="full-name" autocomplete="name" required
+                    class="w-full bg-white dark:bg-slate-700/50 border border-slate-300 dark:border-slate-600 rounded-xl px-6 py-4 text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                    placeholder="أدخل اسمك الكامل" />
+                </div>
+                <div>
+                  <label for="email" class="block text-lg font-medium mb-2">البريد الإلكتروني</label>
+                  <input type="email" id="email" name="email" autocomplete="email" required
+                    class="w-full bg-white dark:bg-slate-700/50 border border-slate-300 dark:border-slate-600 rounded-xl px-6 py-4 text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                    placeholder="example@email.com" />
+                </div>
+                <div>
+                  <label for="phone" class="block text-lg font-medium mb-2">رقم الهاتف</label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel"
+                    class="w-full bg-white dark:bg-slate-700/50 border border-slate-300 dark:border-slate-600 rounded-xl px-6 py-4 text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors"
+                    placeholder="+20 10 XXXX XXXX" />
+                </div>
+                <div>
+                  <label id="project-type-label" class="block text-lg font-medium mb-2">نوع المشروع</label>
+                  <div class="custom-select-wrapper relative">
+                    <input type="hidden" name="project-type" value="" />
+                    <div
+                      class="custom-select w-full bg-white dark:bg-slate-700/50 border border-slate-300 dark:border-slate-600 rounded-xl px-6 py-4 text-slate-800 dark:text-white focus:border-primary transition-all cursor-pointer flex justify-between items-center hover:border-primary"
+                      data-name="project-type" role="combobox" aria-labelledby="project-type-label"
+                      aria-haspopup="listbox" aria-expanded="false" tabindex="0">
+                      <span class="selected-text text-slate-500 dark:text-slate-400">اختر نوع المشروع</span>
+                      <i
+                        class="fa-solid fa-chevron-down transition-transform duration-300 text-slate-600 dark:text-slate-400"></i>
+                    </div>
+                    <div
+                      class="custom-options absolute w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl mt-2 shadow-2xl z-50 hidden overflow-hidden"
+                      role="listbox" aria-labelledby="project-type-label">
+                      <div class="custom-option px-6 py-3 hover:bg-primary/20 cursor-pointer transition-colors"
+                        data-value="موقع ويب" role="option">موقع ويب</div>
+                      <div class="custom-option px-6 py-3 hover:bg-primary/20 cursor-pointer transition-colors"
+                        data-value="تطبيق ويب" role="option">تطبيق ويب</div>
+                      <div class="custom-option px-6 py-3 hover:bg-primary/20 cursor-pointer transition-colors"
+                        data-value="تطبيق جوال" role="option">تطبيق جوال</div>
+                      <div class="custom-option px-6 py-3 hover:bg-primary/20 cursor-pointer transition-colors"
+                        data-value="تصميم UI/UX" role="option">تصميم UI/UX</div>
+                      <div class="custom-option px-6 py-3 hover:bg-primary/20 cursor-pointer transition-colors"
+                        data-value="استشارة تقنية" role="option">استشارة تقنية</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label id="budget-label" class="block text-lg font-medium mb-2">الميزانية المتوقعة</label>
+                  <div class="custom-select-wrapper relative">
+                    <input type="hidden" name="budget" value="" />
+                    <div
+                      class="custom-select w-full bg-white dark:bg-slate-700/50 border border-slate-300 dark:border-slate-600 rounded-xl px-6 py-4 text-slate-800 dark:text-white focus:border-primary transition-all cursor-pointer flex justify-between items-center hover:border-primary"
+                      data-name="budget" role="combobox" aria-labelledby="budget-label" aria-haspopup="listbox"
+                      aria-expanded="false" tabindex="0">
+                      <span class="selected-text text-slate-500 dark:text-slate-400">اختر الميزانية</span>
+                      <i
+                        class="fa-solid fa-chevron-down transition-transform duration-300 text-slate-600 dark:text-slate-400"></i>
+                    </div>
+                    <div
+                      class="custom-options absolute w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl mt-2 shadow-2xl z-50 hidden overflow-hidden"
+                      role="listbox" aria-labelledby="budget-label">
+                      <div class="custom-option px-6 py-3 hover:bg-secondary/20 cursor-pointer transition-colors"
+                        data-value="أقل من 20,000 جنيه" role="option">أقل من 20,000 جنيه</div>
+                      <div class="custom-option px-6 py-3 hover:bg-secondary/20 cursor-pointer transition-colors"
+                        data-value="20,000 - 50,000 جنيه" role="option">20,000 - 50,000 جنيه</div>
+                      <div class="custom-option px-6 py-3 hover:bg-secondary/20 cursor-pointer transition-colors"
+                        data-value="50,000 - 100,000 جنيه" role="option">50,000 - 100,000 جنيه</div>
+                      <div class="custom-option px-6 py-3 hover:bg-secondary/20 cursor-pointer transition-colors"
+                        data-value="أكثر من 100,000 جنيه" role="option">أكثر من 100,000 جنيه</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label for="project-details" class="block text-lg font-medium mb-2">تفاصيل المشروع</label>
+                  <textarea id="project-details" name="project-details" rows="5" required
+                    class="w-full bg-white dark:bg-slate-700/50 border border-slate-300 dark:border-slate-600 rounded-xl px-6 py-4 text-slate-800 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-primary transition-colors resize-none"
+                    placeholder="احكيلي تفاصيل مشروعك..."></textarea>
+                </div>
+                <button type="submit"
+                  class="w-full bg-linear-to-r from-primary to-secondary py-4 rounded-xl text-lg font-bold text-white hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 transform hover:scale-[1.02]">
+                  <i class="fa-solid fa-paper-plane me-2"></i>
+                  ابعت الرسالة
+                </button>
+                <p id="form-status" class="text-sm font-medium hidden"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FOOTER -->
+      <footer id="footer" role="contentinfo"
+        class="bg-slate-100 dark:bg-slate-950 py-16 px-4 md:px-8 border-t border-slate-200 dark:border-slate-800">
+        <div class="container mx-auto max-w-7xl">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+              <div class="flex items-center gap-3 mb-6">
+                <div
+                  class="w-12 h-12 bg-linear-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-code text-white text-xl"></i>
+                </div>
+                <div class="text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
+                  أحمد حسن
+                </div>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-8">
+                أؤمن بأن البرمجة فن. هدفي مش بس كتابة كود، بل خلق تجربة مستخدم سلسة بتسيب أثر. بدمج التصميم الجمالي مع
+                الأداء القوي عشان أقدم منتج نهائي متكامل.
+              </p>
+
+              <div class="space-y-6">
+                <a href="#" id="download-cv-btn"
+                  class="inline-flex items-center gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 py-4 rounded-xl transition-all duration-300 hover:border-primary hover:shadow-lg hover:-translate-y-1 group w-full md:w-auto">
+                  <div
+                    class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                    <i class="fa-solid fa-file-arrow-down text-xl"></i>
+                  </div>
+                  <div class="text-right">
+                    <span class="block text-xs text-slate-500 dark:text-slate-400 mb-1">تعرف على خبراتي</span>
+                    <span class="block font-bold text-slate-800 dark:text-white text-lg">حمل السيرة الذاتية (CV)</span>
+                  </div>
+                  <i
+                    class="fa-solid fa-arrow-left mr-auto text-slate-300 group-hover:text-primary transition-colors"></i>
+                </a>
+
+                <div class="flex items-center gap-3 px-2">
+                  <span class="relative flex h-3 w-3">
+                    <span
+                      class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                  </span>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    أعمل حالياً على:
+                    <span class="font-bold text-slate-700 dark:text-white border-b-2 border-emerald-500/30">مشروع SaaS
+                      لإدارة الفريق</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold mb-6">روابط سريعة</h3>
+              <ul class="space-y-3">
+                <li><a href="#hero-section"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">الرئيسية</a>
+                </li>
+                <li><a href="#about"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">عني</a></li>
+                <li><a href="#portfolio"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">الأعمال</a>
+                </li>
+                <li><a href="#experience"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">الخبرة</a>
+                </li>
+                <li><a href="#testimonials"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">التوصيات</a>
+                </li>
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">تواصل</a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-bold mb-6">الخدمات</h3>
+              <ul class="space-y-3">
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">تطوير
+                    الويب</a></li>
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">تطوير
+                    التطبيقات</a></li>
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">تصميم
+                    UI/UX</a></li>
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">الاستشارات
+                    التقنية</a></li>
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">تحسين
+                    الأداء</a></li>
+                <li><a href="#contact"
+                    class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors text-lg">الصيانة
+                    والدعم</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 dark:border-slate-800 pt-8 text-center md:text-right">
+            <p class="text-slate-500 dark:text-slate-400 text-lg">
+              &copy; 2025 أحمد حسن. جميع الحقوق محفوظة.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top"
+      class="fixed left-8 bottom-8 bg-gradient-to-tr from-primary to-accent hover:from-secondary hover:to-primary text-white w-14 h-14 rounded-full shadow-lg hover:shadow-2xl hover:shadow-primary/50 flex items-center justify-center transition-all duration-300 opacity-0 invisible z-50 hover:scale-110 group"
+      aria-label="العودة للأعلى" type="button">
+      <i
+        class="fa-solid fa-rocket text-2xl transform -rotate-45 group-hover:translate-y-[-3px] transition-transform duration-300"></i>
+    </button>
+
+    <!-- Settings Toggle Button -->
+    <button id="settings-toggle"
+      class="fixed top-1/2 right-0 w-12 h-12 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-y border-l border-slate-200 dark:border-slate-700 rounded-l-xl flex items-center justify-center shadow-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all duration-300 group z-[70]"
+      aria-label="تخصيص المظهر" aria-expanded="false" aria-controls="settings-sidebar" type="button"
+      style="transform: translateY(-50%)">
+      <i class="fa-solid fa-gear text-xl group-hover:rotate-90 transition-transform duration-500"></i>
+    </button>
+
+    <!-- Settings Sidebar -->
+    <div id="settings-sidebar"
+      class="fixed top-0 right-0 h-full w-80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl transform translate-x-full transition-transform duration-300 z-[80] border-l border-slate-200 dark:border-slate-800"
+      role="dialog" aria-label="لوحة تخصيص المظهر" aria-hidden="true">
+      <div class="h-full flex flex-col">
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-xl font-bold dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-primary"></i>
+            تخصيص المظهر
+          </h3>
+          <button id="close-settings"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-primary transition-all"
+            aria-label="إغلاق لوحة التخصيص" type="button">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-8">
+          <div>
+            <h4
+              class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-4 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-font text-xs"></i>
+              نوع الخط
+            </h4>
+            <div class="space-y-3" role="radiogroup" aria-label="اختيار نوع الخط">
+              <button
+                class="font-option w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all text-right"
+                data-font="alexandria" role="radio" aria-checked="false" type="button">
+                <span class="font-alexandria block text-lg font-bold mb-1">Alexandria</span>
+                <span class="text-xs text-slate-400">Alexandria</span>
+              </button>
+              <button class="font-option w-full p-4 rounded-xl border border-primary transition-all text-right"
+                data-font="tajawal" role="radio" aria-checked="true" type="button">
+                <span class="font-tajawal block text-lg font-bold mb-1">Tajawal</span>
+                <span class="text-xs text-slate-400">الخط الافتراضي</span>
+              </button>
+              <button
+                class="font-option w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 transition-all text-right"
+                data-font="cairo" role="radio" aria-checked="false" type="button">
+                <span class="font-cairo block text-lg font-bold mb-1">Cairo</span>
+                <span class="text-xs text-slate-400">Cairo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="h-px bg-slate-200 dark:bg-slate-800"></div>
+
+          <div>
+            <h4
+              class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-4 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-palette text-xs"></i>
+              لون الثيم
+            </h4>
+            <div class="grid grid-cols-4 gap-3" id="theme-colors-grid"></div>
+          </div>
+        </div>
+
+        <div class="p-6 border-t border-slate-200 dark:border-slate-800">
+          <button id="reset-settings"
+            class="w-full py-3 px-4 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold hover:bg-red-500 hover:text-white transition-all flex items-center justify-center gap-2"
+            type="button">
+            <i class="fa-solid fa-rotate-right"></i>
+            إعادة الضبط
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/js/index.js"></script>
+  </body>
+
+</html>
